@@ -1,31 +1,31 @@
-package org.example.app.service.user;
+package org.example.app.service.employee;
 
-import org.example.app.dto.user.UserDtoRequest;
-import org.example.app.entity.User;
-import org.example.app.repository.user.UserRepository;
-import org.example.app.repository.user.UserRepositoryImpl;
+import org.example.app.dto.employee.EmployeeDtoRequest;
+import org.example.app.entity.Employee;
+import org.example.app.repository.employee.EmployeeRepository;
+import org.example.app.repository.employee.EmployeeRepositoryImpl;
 
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-public class UserServiceImpl implements UserService {
+public class EmployeeServiceImpl implements EmployeeService {
 
-    private UserRepository repository;
+    private EmployeeRepository repository;
 
     @Override
-    public User create(UserDtoRequest request) {
+    public Employee create(EmployeeDtoRequest request) {
         Objects.requireNonNull(request,
                 "Parameter [request] must not be null!");
-        repository = new UserRepositoryImpl();
+        repository = new EmployeeRepositoryImpl();
         repository.save(request);
         return repository.getLastEntity()
                 .orElse(null);
     }
 
     @Override
-    public List<User> getAll() {
-        repository = new UserRepositoryImpl();
+    public List<Employee> getAll() {
+        repository = new EmployeeRepositoryImpl();
         return repository.getAll()
                 .orElse(Collections.emptyList());
     }
@@ -33,18 +33,18 @@ public class UserServiceImpl implements UserService {
     // ---- Path Params ----------------------
 
     @Override
-    public User getById(Long id) {
+    public Employee getById(Long id) {
         Objects.requireNonNull(id,
                 "Parameter [id] must not be null!");
-        repository = new UserRepositoryImpl();
+        repository = new EmployeeRepositoryImpl();
         return repository.getById(id).orElse(null);
     }
 
     @Override
-    public User update(Long id, UserDtoRequest request) {
+    public Employee update(Long id, EmployeeDtoRequest request) {
         Objects.requireNonNull(request,
                 "Parameter [request] must not be null!");
-        repository = new UserRepositoryImpl();
+        repository = new EmployeeRepositoryImpl();
         if (id == null) {
             throw new IllegalArgumentException("Id must be provided!");
         }
@@ -58,7 +58,7 @@ public class UserServiceImpl implements UserService {
     public boolean deleteById(Long id) {
         Objects.requireNonNull(id,
                 "Parameter [id] must not be null!");
-        repository = new UserRepositoryImpl();
+        repository = new EmployeeRepositoryImpl();
         if (repository.getById(id).isPresent()) {
             repository.deleteById(id);
             return true;

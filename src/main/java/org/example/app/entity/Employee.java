@@ -5,8 +5,8 @@ import jakarta.persistence.*;
 import java.util.Objects;
 
 @Entity
-@Table(name = "users")
-public class User {
+@Table(name = "employees")
+public class Employee {
 
     // @Id
     // Визначає первинний ключ об'єкта.
@@ -32,20 +32,20 @@ public class User {
     @Column(name = "first_name")
     private String firstName;
 
-    @Column(name = "last_name")
-    private String lastName;
+    @Column(name = "position")
+    private String position;
 
-    @Column(name = "email")
-    private String email;
+    @Column(name = "phone")
+    private String phone;
 
-    public User() {
+    public Employee() {
     }
 
-    public User(Long id, String firstName, String lastName, String email) {
+    public Employee(Long id, String firstName, String position, String phone) {
         this.id = id;
         this.firstName = firstName;
-        this.lastName = lastName;
-        this.email = email;
+        this.position = position;
+        this.phone = phone;
     }
 
     public Long getId() {
@@ -64,20 +64,20 @@ public class User {
         this.firstName = firstName;
     }
 
-    public String getLastName() {
-        return lastName;
+    public String getPosition() {
+        return position;
     }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
+    public void setPosition(String position) {
+        this.position = position;
     }
 
-    public String getEmail() {
-        return email;
+    public String getPhone() {
+        return phone;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
+    public void setPhone(String phone) {
+        this.phone = phone;
     }
 
     @Override
@@ -85,16 +85,16 @@ public class User {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
 
-        User user = (User) o;
-        return Objects.equals(id, user.id) && Objects.equals(firstName, user.firstName) && Objects.equals(lastName, user.lastName) && Objects.equals(email, user.email);
+        Employee employee = (Employee) o;
+        return Objects.equals(id, employee.id) && Objects.equals(firstName, employee.firstName) && Objects.equals(position, employee.position) && Objects.equals(phone, employee.phone);
     }
 
     @Override
     public int hashCode() {
         int result = Objects.hashCode(id);
         result = 31 * result + Objects.hashCode(firstName);
-        result = 31 * result + Objects.hashCode(lastName);
-        result = 31 * result + Objects.hashCode(email);
+        result = 31 * result + Objects.hashCode(position);
+        result = 31 * result + Objects.hashCode(phone);
         return result;
     }
 
@@ -103,8 +103,8 @@ public class User {
         return "User{" +
                 "id=" + id +
                 ", firstName='" + firstName + '\'' +
-                ", lastName='" + lastName + '\'' +
-                ", email='" + email + '\'' +
+                ", position='" + position + '\'' +
+                ", phone='" + phone + '\'' +
                 '}';
     }
 }

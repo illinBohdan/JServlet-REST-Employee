@@ -1,31 +1,31 @@
-package org.example.app.repository.user;
+package org.example.app.repository.employee;
 
 
-import org.example.app.dto.user.UserDtoRequest;
-import org.example.app.entity.User;
+import org.example.app.dto.employee.EmployeeDtoRequest;
+import org.example.app.entity.Employee;
 import org.example.app.repository.BaseRepository;
 
 import java.util.List;
 import java.util.Optional;
 
-public interface UserRepository extends BaseRepository<User, UserDtoRequest> {
+public interface EmployeeRepository extends BaseRepository<Employee, EmployeeDtoRequest> {
     // Створення нового запису
-    void save(UserDtoRequest request);
+    void save(EmployeeDtoRequest request);
     // Отримання всіх записів
-    Optional<List<User>> getAll();
+    Optional<List<Employee>> getAll();
 
     // ---- Path Params ----------------------
 
     // Отримання запису за id
-    Optional<User> getById(Long id);
+    Optional<Employee> getById(Long id);
     // Оновлення запису за id
-    void update(Long id, UserDtoRequest request);
+    void update(Long id, EmployeeDtoRequest request);
     // Видалення запису за id
     boolean deleteById(Long id);
 
     // ---- Utils ----------------------
 
     // Отримання останнього запису
-    Optional<User> getLastEntity();
+    Optional<Employee> getLastEntity();
 
 }

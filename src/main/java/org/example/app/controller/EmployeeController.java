@@ -9,28 +9,28 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.example.app.dto.user.*;
-import org.example.app.entity.User;
-import org.example.app.service.user.UserService;
-import org.example.app.service.user.UserServiceImpl;
+import org.example.app.dto.employee.*;
+import org.example.app.entity.Employee;
+import org.example.app.service.employee.EmployeeService;
+import org.example.app.service.employee.EmployeeServiceImpl;
 
 
 import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
 
-// має бути в /api/v1/users/*
+// має бути в /api/v1/employee/*
 // для отримання ресурсу за певним id
-@WebServlet("/api/v1/users/*")
-public class UserController extends HttpServlet {
+@WebServlet("/api/v1/employees/*")
+public class EmployeeController extends HttpServlet {
 
-    private UserService service;
+    private EmployeeService service;
     private ObjectMapper objectMapper;
     private static final String CONTENT_TYPE = "application/json";
 
     @Override
     public void init(ServletConfig config) throws ServletException {
-        this.service = new UserServiceImpl();
+        this.service = new EmployeeServiceImpl();
         objectMapper = new ObjectMapper();
         super.init(config);
     }
@@ -40,15 +40,15 @@ public class UserController extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
         try (ServletInputStream in = req.getInputStream()) {
-            UserDtoRequest userDtoRequest =
-                    this.objectMapper.readValue(in, UserDtoRequest.class);
-            User user = this.service.create(userDtoRequest);
+            EmployeeDtoRequest employeeDtoRequest =
+                    this.objectMapper.readValue(in, EmployeeDtoRequest.class);
+            Employee employee = this.service.create(employeeDtoRequest);
             String json;
             resp.setStatus(HttpServletResponse.SC_OK);
             resp.setContentType(CONTENT_TYPE);
-            if (user != null) {
+            if (employee != null) {
                 json = this.objectMapper.writeValueAsString(
-                        UserDtoCreateResponse.of(true, user)
+                        EmployeeDtoCreateResponse.of(true, employee)
                 );
                 resp.setContentLength(json.length());
                 try (ServletOutputStream out = resp.getOutputStream()) {
@@ -57,7 +57,7 @@ public class UserController extends HttpServlet {
                 }
             } else {
                 json = this.objectMapper.writeValueAsString(
-                        UserDtoCreateResponse.of(false, null)
+                        EmployeeDtoCreateResponse.of(false, null)
                 );
                 resp.setContentLength(json.length());
                 try (ServletOutputStream out = resp.getOutputStream()) {
@@ -77,15 +77,15 @@ public class UserController extends HttpServlet {
         String pathValue = uriParts[uriParts.length - 1];
 
         // Отримання даних за id
-        if (pathValue != null && !pathValue.isEmpty() && !pathValue.equals("users")) {
-            User user = this.service.getById(Long.parseLong(pathValue));
+        if (pathValue != null && !pathValue.isEmpty() && !pathValue.equals("employees")) {
+            Employee employee = this.service.getById(Long.parseLong(pathValue));
             String json;
             resp.setStatus(HttpServletResponse.SC_OK);
             resp.setContentType(CONTENT_TYPE);
-            if (user != null) {
+            if (employee != null) {
                 json = this.objectMapper.writeValueAsString(
-                        UserDtoGetByIdResponse.of(Long.parseLong(pathValue),
-                                true, user)
+                        EmployeeDtoGetByIdResponse.of(Long.parseLong(pathValue),
+                                true, employee)
                 );
                 resp.setContentLength(json.length());
                 try (ServletOutputStream out = resp.getOutputStream()) {
@@ -94,7 +94,7 @@ public class UserController extends HttpServlet {
                 }
             } else {
                 json = this.objectMapper.writeValueAsString(
-                        UserDtoGetByIdResponse.of(Long.parseLong(pathValue),
+                        EmployeeDtoGetByIdResponse.of(Long.parseLong(pathValue),
                                 false, null)
                 );
                 resp.setContentLength(json.length());
@@ -106,14 +106,14 @@ public class UserController extends HttpServlet {
         }
 
         // Отримання всіх даних
-        if (pathValue != null && pathValue.equals("users")) {
-            List<User> list = this.service.getAll();
+        if (pathValue != null && pathValue.equals("employees")) {
+            List<Employee> list = this.service.getAll();
             String json;
             resp.setStatus(HttpServletResponse.SC_OK);
             resp.setContentType(CONTENT_TYPE);
             if (list.isEmpty()) {
                 json = this.objectMapper.writeValueAsString(
-                        UserDtoGetListResponse.of(true,
+                        EmployeeDtoGetListResponse.of(true,
                                 Collections.emptyList())
                 );
                 resp.setContentLength(json.length());
@@ -123,7 +123,7 @@ public class UserController extends HttpServlet {
                 }
             } else {
                 json = this.objectMapper.writeValueAsString(
-                        UserDtoGetListResponse.of(false,
+                        EmployeeDtoGetListResponse.of(false,
                                 list)
                 );
                 resp.setContentLength(json.length());
@@ -144,16 +144,16 @@ public class UserController extends HttpServlet {
         String pathValue = uriParts[uriParts.length - 1];
         if (pathValue != null && !pathValue.isEmpty()) {
             try (ServletInputStream in = req.getInputStream()) {
-                Long userIdToUpdate = Long.parseLong(pathValue);
-                UserDtoRequest userDtoRequest =
-                        this.objectMapper.readValue(in, UserDtoRequest.class);
-                User userToUpdate = service.getById(userIdToUpdate);
-                if (userToUpdate != null) {
-                    User userUpdated = this.service.update(userIdToUpdate,
-                            userDtoRequest);
+                Long employeeIdToUpdate = Long.parseLong(pathValue);
+                EmployeeDtoRequest employeeDtoRequest =
+                        this.objectMapper.readValue(in, EmployeeDtoRequest.class);
+                Employee employeeToUpdate = service.getById(employeeIdToUpdate);
+                if (employeeToUpdate != null) {
+                    Employee employeeUpdated = this.service.update(employeeIdToUpdate,
+                            employeeDtoRequest);
                     String json = this.objectMapper.writeValueAsString(
-                            UserDtoUpdateResponse.of(userIdToUpdate,
-                                    true, userUpdated)
+                            EmployeeDtoUpdateResponse.of(employeeIdToUpdate,
+                                    true, employeeUpdated)
                     );
                     resp.setStatus(HttpServletResponse.SC_OK);
                     resp.setContentType(CONTENT_TYPE);
@@ -164,7 +164,7 @@ public class UserController extends HttpServlet {
                     }
                 } else {
                     String json = this.objectMapper.writeValueAsString(
-                            UserDtoUpdateResponse.of(userIdToUpdate,
+                            EmployeeDtoUpdateResponse.of(employeeIdToUpdate,
                                     false, null)
                     );
                     resp.setStatus(HttpServletResponse.SC_OK);
@@ -187,15 +187,15 @@ public class UserController extends HttpServlet {
         String[] uriParts = uri.split("/");
         String pathValue = uriParts[uriParts.length - 1];
         if (pathValue != null && !pathValue.isEmpty()) {
-            Long userDeleteId = Long.parseLong(pathValue);
-            boolean isUserDeleted =
-                    this.service.deleteById(userDeleteId);
+            Long employeeDeleteId = Long.parseLong(pathValue);
+            boolean isEmployeeDeleted =
+                    this.service.deleteById(employeeDeleteId);
             String json;
             resp.setStatus(HttpServletResponse.SC_OK);
             resp.setContentType(CONTENT_TYPE);
-            if (isUserDeleted) {
+            if (isEmployeeDeleted) {
                 json = this.objectMapper.writeValueAsString(
-                        UserDtoDeleteResponse.of(userDeleteId,
+                        EmployeeDtoDeleteResponse.of(employeeDeleteId,
                                 true)
                 );
                 resp.setContentLength(json.length());
@@ -205,7 +205,7 @@ public class UserController extends HttpServlet {
                 }
             } else {
                 json = this.objectMapper.writeValueAsString(
-                        UserDtoDeleteResponse.of(userDeleteId,
+                        EmployeeDtoDeleteResponse.of(employeeDeleteId,
                                 false)
                 );
                 resp.setContentLength(json.length());

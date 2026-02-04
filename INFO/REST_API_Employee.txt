@@ -1,0 +1,110 @@
+
+REST API Employee
+---------------------
+
+Postman для тесту REST API
+https://www.postman.com/
+
+Для здійснення кожного запиту, натискаємо Send .
+Якщо REST-запит має тіло, необхідно налаштування
+в Postman: Body > raw > JSON.
+
+
+(1) Отримання даних
+
+GET
+http://localhost:8080/JServlet-REST-Employee-1.0-SNAPSHOT/api/v1/employees
+
+Даних, поки, немає.
+
+
+(2) Створення даних
+
+POST
+http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/employees
+
+Виконуємо окремі запити
+
+{
+    "firstName": "John",
+    "position": "Boss",
+    "phone": "+340145454"
+}
+
+{
+    "firstName": "Bob",
+    "position": "Top manager",
+    "phone": "+4956454555"
+}
+
+{
+    "firstName": "Alice",
+    "position": "Developer",
+    "phone": "+3801514545"
+}
+
+{
+    "firstName": "Tom",
+    "position": "CAT",
+    "phone": "+77777777"
+}
+
+{
+    "firstName": "Lucy",
+    "position": "Driver",
+    "phone": "+154545555"
+}
+
+
+Перевіремо в БД.
+
+
+(3) Отримання всіх даних
+
+GET
+http://localhost:8080/JServlet-REST-Employee-1.0-SNAPSHOT/api/v1/employees
+
+
+(4) Отримання даних за id
+
+За існуючим id
+GET
+http://localhost:8080/JServlet-REST-Employee-1.0-SNAPSHOT/api/v1/employees/4
+
+За НЕ існуючим id
+GET
+http://localhost:8080/JServlet-REST-Employee-1.0-SNAPSHOT/api/v1/employees/9
+
+
+(5) Оновлення даних за id
+
+PUT
+http://localhost:8080/JServlet-REST-Employee-1.0-SNAPSHOT/api/v1/employees/2
+
+{
+    "firstName": "Bob",
+    "position": "SUPER Top manager",
+    "phone": "+4956454555"
+}
+
+PUT
+http://localhost:8080/JServlet-REST-Employee-1.0-SNAPSHOT/api/v1/employees/3
+
+{
+    "firstName": "Alice",
+    "position": "SUPER Developer",
+    "phone": "+3801514545"
+}
+
+Перевіремо в БД та REST-запит за відповідним id.
+Можемо також спробувати оновлення за НЕ існуючим id.
+
+
+(6) Видалення даних за id
+
+DELETE
+http://localhost:8080/JServlet-REST-Employee-1.0-SNAPSHOT/api/v1/employees/4
+
+Перевіремо в БД та REST-запит отримання всіх даних.
+Можемо також спробувати видалення за НЕ існуючим id.
+

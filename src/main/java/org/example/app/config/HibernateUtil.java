@@ -1,6 +1,6 @@
 package org.example.app.config;
 
-import org.example.app.entity.User;
+import org.example.app.entity.Employee;
 import org.hibernate.SessionFactory;
 import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
@@ -25,7 +25,7 @@ public class HibernateUtil {
             try {
                 Configuration configuration = getConfiguration();
                 // В конфігурації можуть бути декілька сутностей
-                configuration.addAnnotatedClass(User.class);
+                configuration.addAnnotatedClass(Employee.class);
 
                 ServiceRegistry serviceRegistry =
                         new StandardServiceRegistryBuilder()

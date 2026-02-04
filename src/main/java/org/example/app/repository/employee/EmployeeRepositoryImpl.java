@@ -1,9 +1,9 @@
-package org.example.app.repository.user;
+package org.example.app.repository.employee;
 
 import org.example.app.config.HibernateUtil;
 
-import org.example.app.dto.user.UserDtoRequest;
-import org.example.app.entity.User;
+import org.example.app.dto.employee.EmployeeDtoRequest;
+import org.example.app.entity.Employee;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.MutationQuery;
@@ -14,20 +14,20 @@ import java.util.Optional;
 
 // Репозиторій, який безпосередньо
 // маніпулює даними в БД.
-public class UserRepositoryImpl implements UserRepository {
+public class EmployeeRepositoryImpl implements EmployeeRepository {
 
     @Override
-    public void save(UserDtoRequest request) {
+    public void save(EmployeeDtoRequest request) {
         Transaction transaction = null;
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             // Транзакція стартує
             transaction = session.beginTransaction();
-            String hql = "INSERT INTO User (firstName, lastName, email) " +
-                    "VALUES (:firstName, :lastName, :email)";
+            String hql = "INSERT INTO Employee (firstName, position, phone) " +
+                    "VALUES (:firstName, :position, :phone)";
             MutationQuery query = session.createMutationQuery(hql);
             query.setParameter("firstName", request.firstName());
-            query.setParameter("lastName", request.lastName());
-            query.setParameter("email", request.email());
+            query.setParameter("position", request.position());
+            query.setParameter("phone", request.phone());
             query.executeUpdate();
             // Транзакція виконується
             transaction.commit();
@@ -39,13 +39,13 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     @Override
-    public Optional<List<User>> getAll() {
+    public Optional<List<Employee>> getAll() {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             Transaction transaction;
             // Транзакція стартує
             transaction = session.beginTransaction();
-            List<User> list =
-                    session.createQuery("FROM User", User.class).list();
+            List<Employee> list =
+                    session.createQuery("FROM Employee", Employee.class).list();
             // Транзакція виконується
             transaction.commit();
             // Повертаємо Optional-контейнер з колецією даних
@@ -59,20 +59,20 @@ public class UserRepositoryImpl implements UserRepository {
     // ---- Path Params ----------------------
 
     @Override
-    public Optional<User> getById(Long id) {
+    public Optional<Employee> getById(Long id) {
         Transaction transaction;
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             // Транзакція стартує
             transaction = session.beginTransaction();
-            Query<User> query =
-                    session.createQuery("FROM User WHERE id = :id", User.class);
+            Query<Employee> query =
+                    session.createQuery("FROM Employee WHERE id = :id", Employee.class);
             query.setParameter("id", id);
             query.setMaxResults(1);
-            User user = query.uniqueResult();
+            Employee employee = query.uniqueResult();
             // Транзакція виконується
             transaction.commit();
             // Повертаємо Optional-контейнер з об'єктом
-            return Optional.ofNullable(user);
+            return Optional.ofNullable(employee);
         } catch (Exception e) {
             // Якщо помилка або такого об'єкту немає в БД,
             // повертаємо порожній Optional-контейнер
@@ -81,18 +81,18 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     @Override
-    public void update(Long id, UserDtoRequest request) {
+    public void update(Long id, EmployeeDtoRequest request) {
         Transaction transaction = null;
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             // Транзакция стартует
             transaction = session.beginTransaction();
-            String hql = "UPDATE User SET firstName = :firstName," +
-                    " lastName = :lastName, email = :email" +
+            String hql = "UPDATE Employee SET firstName = :firstName," +
+                    " position = :position, phone = :phone" +
                     " WHERE id = :id";
             MutationQuery query = session.createMutationQuery(hql);
             query.setParameter("firstName", request.firstName());
-            query.setParameter("lastName", request.lastName());
-            query.setParameter("email", request.email());
+            query.setParameter("position", request.position());
+            query.setParameter("phone", request.phone());
             query.setParameter("id", id);
             query.executeUpdate();
         } catch (Exception e) {
@@ -108,7 +108,7 @@ public class UserRepositoryImpl implements UserRepository {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             // Транзакція стартує
             transaction = session.beginTransaction();
-            String hql = "DELETE FROM User WHERE id = :id";
+            String hql = "DELETE FROM Employee WHERE id = :id";
             MutationQuery query = session.createMutationQuery(hql);
             query.setParameter("id", id);
             query.executeUpdate();
@@ -126,18 +126,18 @@ public class UserRepositoryImpl implements UserRepository {
     // ---- Utils ----------------------
 
     @Override
-    public Optional<User> getLastEntity() {
+    public Optional<Employee> getLastEntity() {
         Transaction transaction = null;
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             // Транзакція стартує
             transaction = session.beginTransaction();
-            Query<User> query =
-                    session.createQuery("FROM User ORDER BY id DESC", User.class);
+            Query<Employee> query =
+                    session.createQuery("FROM Employee ORDER BY id DESC", Employee.class);
             query.setMaxResults(1);
-            User user = query.uniqueResult();
+            Employee employee = query.uniqueResult();
             // Транзакція виконується
             transaction.commit();
-            return Optional.of(user);
+            return Optional.of(employee);
         } catch (Exception e) {
             if (transaction != null) {
                 transaction.rollback();

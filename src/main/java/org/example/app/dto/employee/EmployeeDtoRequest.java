@@ -1,4 +1,4 @@
-package org.example.app.dto.user;
+package org.example.app.dto.employee;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
@@ -11,9 +11,9 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 // @JsonIgnoreProperties допомогає уникнути помилки
 // при створенні об'єкту цього типу якщо якесь поле є null
 @JsonIgnoreProperties(ignoreUnknown = true)
-public record UserDtoRequest(
+public record EmployeeDtoRequest(
         Long id,
         String firstName,
-        String lastName,
-        String email) {
+        String position,
+        String phone) {
 }

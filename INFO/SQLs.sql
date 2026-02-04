@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS employees (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    first_name VARCHAR(255) NOT NULL,
+    position VARCHAR(255) NOT NULL,
+    phone TEXT NOT NULL    
+);
+
+
+
+SELECT * FROM employees;
